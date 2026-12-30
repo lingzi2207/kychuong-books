@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kỳ Chương — Dịch vụ xuất bản và truyền thông</title>
+  <meta name="description" content="Công ty TNHH Kỳ Chương Di Nghệ — Tuyển chọn, biên tập, thiết kế, xuất bản và phát hành sách nghệ thuật, sách nghiên cứu và ấn phẩm độc lập.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kỳ Chương — Trang chủ">
+        <svg class="brand-mark" viewBox="0 0 64 56" width="32" height="28" aria-hidden="true" fill="currentColor">
+          <!-- Left wing/book spine pillar -->
+          <polygon points="16,18 28,6 28,42 16,54" />
+          <!-- Right wing/book spine pillar -->
+          <polygon points="48,18 36,6 36,42 48,54" />
+          <!-- Left outer eave bar -->
+          <polygon points="4,22 18,8 22,12 8,26" />
+          <!-- Right outer eave bar -->
+          <polygon points="60,22 46,8 42,12 56,26" />
+          <!-- Architectural side dots -->
+          <rect x="6" y="30" width="2.6" height="2.6" />
+          <rect x="10.8" y="30" width="2.6" height="2.6" />
+          <rect x="50.6" y="30" width="2.6" height="2.6" />
+          <rect x="55.4" y="30" width="2.6" height="2.6" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">KỲ CHƯƠNG</span>
+          <span class="brand-sub" data-i18n="brandSub">Dịch vụ xuất bản và truyền thông</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="#about" class="nav-link" data-i18n="navAbout">Về Kỳ Chương</a>
+        <a href="#books" class="nav-link" data-i18n="navBooks">Ấn phẩm</a>
+        <a href="#preview" class="nav-link" data-i18n="navPreview">Đọc thử</a>
+        <a href="#services" class="nav-link" data-i18n="navServices">Dịch vụ xuất bản</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearchBtn" type="button" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button type="button" class="lang-btn is-active" data-lang="vi">VI</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Điều hướng di động">
+        <a href="#about" class="mobile-nav-link" data-i18n="navAbout">Về Kỳ Chương</a>
+        <a href="#books" class="mobile-nav-link" data-i18n="navBooks">Ấn phẩm</a>
+        <a href="#preview" class="mobile-nav-link" data-i18n="navPreview">Đọc thử</a>
+        <a href="#services" class="mobile-nav-link" data-i18n="navServices">Dịch vụ xuất bản</a>
+        <button type="button" class="mobile-nav-link mobile-nav-btn" data-open-policy="dieu-khoan" data-i18n="footerPolicies">Chính sách &amp; Điều khoản</button>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="mailto:kychuongdinghe@gmail.com">kychuongdinghe@gmail.com</a>
+        <a href="https://zalo.me/0838138098" target="_blank" rel="noopener">Zalo: 0838 138 098</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <!-- Sculptural Book Pedestal Spotlight -->
+        <div class="hero-showcase" aria-label="Ấn phẩm nổi bật">
+          <div class="showcase-stage">
+            <div class="showcase-cover-wrap">
+              <img id="heroBookImg" src="assets/tbon-hc.png" alt="The Blues of Now - Hiện tại màu lam (Bìa cứng)" class="showcase-cover">
+            </div>
+            <div class="showcase-details">
+              <div class="showcase-tag" id="heroBookTag">Thông báo phát hành · Bìa cứng</div>
+              <h1 class="showcase-title" id="heroBookTitle">The Blues of Now — Hiện tại màu lam</h1>
+              <p class="showcase-author" id="heroBookAuthor">Nguyễn Minh Quang · NXB Mỹ Thuật &amp; Kỳ Chương</p>
+              <div class="showcase-links">
+                <a id="heroBookPreview" href="#preview" class="btn btn-outline btn-sm" data-i18n="readPreview">Đọc thử</a>
+                <a id="heroBookBuy" href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="orderNow">Đặt mua →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Switcher tabs -->
+          <div class="showcase-tabs" role="tablist" aria-label="Chọn ấn phẩm hiển thị">
+            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-hero-index="0">
+              <span class="tab-num">01</span>
+              <span class="tab-label">The Blues of Now · Bìa cứng</span>
+            </button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-hero-index="1">
+              <span class="tab-num">02</span>
+              <span class="tab-label">The Blues of Now · Bìa mềm</span>
+            </button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-hero-index="2">
+              <span class="tab-num">03</span>
+              <span class="tab-label">The other's dream</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bar">
+          <div class="hero-cta">
+            <a href="#books" class="btn btn-primary" data-i18n="heroCtaBooks">Khám phá ấn phẩm</a>
+            <a href="#services" class="btn btn-outline" data-i18n="heroCtaQuote">Ước tính chi phí xuất bản</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="meta-label" data-i18n="heroFollow">Kết nối</span>
+            <div class="social-links">
+              <a href="https://www.facebook.com/kychuongbooks" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.instagram.com/kychuongbooks/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.threads.com/@kychuongbooks" target="_blank" rel="noopener" aria-label="Threads">Threads</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://zalo.me/0838138098" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / MANIFESTO SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-aside">
+            <span class="section-index">01</span>
+            <h2 class="section-heading" data-i18n="aboutHeading">Về Kỳ Chương</h2>
+            <p class="about-entity">Công ty TNHH<br>Kỳ Chương Di Nghệ</p>
+            <div class="rule-short" aria-hidden="true"></div>
+            <p class="about-note" data-i18n="aboutNote">Đồng hành từ bản thảo sơ khởi đến ấn phẩm trên kệ sách.</p>
+          </div>
+
+          <div class="about-content">
+            <p class="dropcap-lead" data-i18n="aboutP1">
+              Với chúng tôi, việc xuất bản không chỉ là việc đưa một cuốn sách đến tay người đọc, mà còn là cách những câu chuyện, ý tưởng và tri thức được lưu giữ, chia sẻ và tiếp tục được khám phá theo những cách mới. Một cuốn sách không chỉ là một sản phẩm để đọc. Đó có thể là nơi lưu giữ một câu chuyện, một ý tưởng, một góc nhìn; ghi lại một thực hành; mở ra một cuộc đối thoại; hoặc mang đến cho người đọc một điều đáng để khám phá.
+            </p>
+            <p data-i18n="aboutP2">
+              Kỳ Chương lựa chọn và phát triển những nội dung có giá trị và sức sống riêng, đưa sách đến với độc giả thông qua hoạt động xuất bản và phát hành. Bên cạnh các dự án do Kỳ Chương trực tiếp phát triển, chúng tôi đồng hành cùng tác giả, nghệ sĩ, nhà nghiên cứu, người làm văn hóa và các đơn vị có nhu cầu xuất bản, từ biên tập, thiết kế, sản xuất đến phát hành, với sự chú trọng đến nội dung, hình thức và cách tiếp cận của từng ấn phẩm.
+            </p>
+            <blockquote class="editorial-callout" data-i18n="aboutP3">
+              Nếu bạn có một dự án sách hoặc ý tưởng muốn phát triển thành một ấn phẩm, Kỳ Chương luôn sẵn lòng lắng nghe và cùng trao đổi.
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- 4-step craft strip -->
+        <div class="craft-strip" aria-label="Quy trình xuất bản">
+          <article class="craft-item">
+            <span class="craft-step">I.</span>
+            <h3 data-i18n="craft1Title">Tư vấn &amp; Thẩm định</h3>
+            <p data-i18n="craft1Desc">Định hướng cấu trúc bản thảo, thể loại ấn phẩm, đối tượng độc giả và kế hoạch xuất bản.</p>
+          </article>
+          <article class="craft-item">
+            <span class="craft-step">II.</span>
+            <h3 data-i18n="craft2Title">Biên tập &amp; Xin giấy phép</h3>
+            <p data-i18n="craft2Desc">Hiệu đính nội dung, soát bông cẩn trọng và hoàn thiện thủ tục giấy phép xuất bản chính thức.</p>
+          </article>
+          <article class="craft-item">
+            <span class="craft-step">III.</span>
+            <h3 data-i18n="craft3Title">Thiết kế &amp; Dàn trang</h3>
+            <p data-i18n="craft3Desc">Chế tác bìa, typography song ngữ, nhịp điệu trang ruột và quy cách mỹ thuật phù hợp từng cuốn.</p>
+          </article>
+          <article class="craft-item">
+            <span class="craft-step">IV.</span>
+            <h3 data-i18n="craft4Title">Soát in &amp; Phát hành</h3>
+            <p data-i18n="craft4Desc">Giám sát in ấn, gia công thành phẩm và đưa ấn phẩm đến tay độc giả toàn quốc.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKS CATALOG SECTION -->
+    <section class="section books-section" id="books">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02</span>
+            <h2 class="section-heading" data-i18n="booksHeading">Ấn phẩm mới phát hành</h2>
+            <p class="section-subtitle" data-i18n="booksSubtitle">Những ấn phẩm được Kỳ Chương tuyển chọn, liên kết xuất bản và phát hành.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Lọc ấn phẩm">
+            <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">Tất cả (3)</button>
+            <button type="button" class="filter-pill" data-filter="art-book" data-i18n="filterArt">Sách nghệ thuật</button>
+            <button type="button" class="filter-pill" data-filter="hardcover" data-i18n="filterHard">Bìa cứng</button>
+            <button type="button" class="filter-pill" data-filter="softcover" data-i18n="filterSoft">Bìa mềm</button>
+          </div>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+          <!-- Book 1 -->
+          <article class="book-card" data-tags="art-book hardcover">
+            <div class="book-pedestal">
+              <span class="book-badge" data-i18n="badgeHard">Bìa cứng</span>
+              <a href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="book-cover-link" aria-label="Đặt mua The Blues of Now - Bìa cứng">
+                <img src="assets/tbon-hc.png" alt="The Blues of Now - Bìa cứng" loading="lazy">
+              </a>
+            </div>
+            <div class="book-meta">
+              <p class="book-category" data-i18n="catMonograph">Sách nghệ thuật song ngữ</p>
+              <h3 class="book-title">The Blues of Now — Bìa cứng</h3>
+              <p class="book-author" data-i18n="authorNMQ">Tác giả: Nguyễn Minh Quang</p>
+              <p class="book-publisher">NXB Mỹ Thuật &amp; Kỳ Chương Di Nghệ</p>
+              <div class="book-actions">
+                <a href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="buyBook">Đặt mua sách</a>
+                <a href="#preview" class="btn btn-ghost btn-sm" data-i18n="readPreviewBtn">Đọc thử tại đây</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book 2 -->
+          <article class="book-card" data-tags="art-book softcover">
+            <div class="book-pedestal">
+              <span class="book-badge" data-i18n="badgeSoft">Bìa mềm</span>
+              <a href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="book-cover-link" aria-label="Đặt mua The Blues of Now - Bìa mềm">
+                <img src="assets/tbon-sc.png" alt="The Blues of Now - Bìa mềm" loading="lazy">
+              </a>
+            </div>
+            <div class="book-meta">
+              <p class="book-category" data-i18n="catMonograph">Sách nghệ thuật song ngữ</p>
+              <h3 class="book-title">The Blues of Now — Bìa mềm</h3>
+              <p class="book-author" data-i18n="authorNMQ">Tác giả: Nguyễn Minh Quang</p>
+              <p class="book-publisher">NXB Mỹ Thuật &amp; Kỳ Chương Di Nghệ</p>
+              <div class="book-actions">
+                <a href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="buyBook">Đặt mua sách</a>
+                <a href="#preview" class="btn btn-ghost btn-sm" data-i18n="readPreviewBtn">Đọc thử tại đây</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book 3 -->
+          <article class="book-card" data-tags="art-book">
+            <div class="book-pedestal book-pedestal--warm">
+              <span class="book-badge book-badge--dark" data-i18n="badgeFeatured">Ấn phẩm chọn lọc</span>
+              <a href="https://forms.gle/ZsCJ4uoLhM8c6Dak8" target="_blank" rel="noopener" class="book-cover-link" aria-label="Đặt mua The other's dream">
+                <img src="assets/tod.png" alt="The other's dream — Lê Nguyễn Minh Như" loading="lazy">
+              </a>
+            </div>
+            <div class="book-meta">
+              <p class="book-category" data-i18n="catArtistBook">Ấn phẩm nghệ thuật</p>
+              <h3 class="book-title">The other's dream</h3>
+              <p class="book-author" data-i18n="authorLNMN">Tác giả: Lê Nguyễn Minh Như</p>
+              <p class="book-publisher" data-i18n="pubKC">Phát hành bởi Kỳ Chương Di Nghệ</p>
+              <div class="book-actions">
+                <a href="https://forms.gle/ZsCJ4uoLhM8c6Dak8" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="buyBook">Đặt mua sách</a>
+                <a href="https://www.facebook.com/share/p/1ECTckV56v/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-i18n="readPreviewFB">Đọc thử tại đây ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE READING PREVIEW SECTION -->
+    <section class="section preview-section" id="preview">
+      <div class="container">
+        <div class="section-head preview-head">
+          <div>
+            <span class="section-index preview-index">03</span>
+            <h2 class="section-heading preview-heading" data-i18n="previewHeading">Đọc thử: The Blues of Now</h2>
+            <p class="section-subtitle preview-subtitle" data-i18n="previewSubtitle">
+              Hiện tại màu lam — Tác giả: Nguyễn Minh Quang (Andy Nguyen) · Artist / Tiến sĩ Mỹ thuật
+            </p>
+          </div>
+          <a href="https://forms.gle/Nxq3iygZEsd7jD5t9" target="_blank" rel="noopener" class="btn btn-cobalt" data-i18n="orderThisBook">
+            Đặt mua ấn phẩm này →
+          </a>
+        </div>
+
+        <!-- Book Spread Tabs -->
+        <div class="spread-controls" role="tablist" aria-label="Chọn trang đọc thử">
+          <button type="button" class="spread-tab is-active" role="tab" aria-selected="true" data-spread="0" data-i18n="spreadTab1">I. Mục lục song ngữ</button>
+          <button type="button" class="spread-tab" role="tab" aria-selected="false" data-spread="1" data-i18n="spreadTab2">II. Phiên bản bìa</button>
+          <button type="button" class="spread-tab" role="tab" aria-selected="false" data-spread="2" data-i18n="spreadTab3">III. Cấu trúc &amp; Chủ đề</button>
+          <button type="button" class="spread-tab" role="tab" aria-selected="false" data-spread="3" data-i18n="spreadTab4">IV. Thông tin xuất bản</button>
+        </div>
+
+        <div class="spread-viewport">
+          <!-- Spread 1: Bilingual TOC -->
+          <div class="book-spread book-spread--cobalt is-active" data-spread-panel="0" role="tabpanel">
+            <div class="spread-page spread-page--left">
+              <div class="spread-page-head">
+                <span class="spread-kicker">English</span>
+                <h3>Table of contents</h3>
+              </div>
+              <ul class="toc-list">
+                <li class="toc-front"><span>Foreword</span><span>—</span></li>
+                <li class="toc-front"><span>Glossary of Art Terms</span><span>—</span></li>
+                <li class="toc-chapter"><span>I. Monochrome Light</span><span>1</span></li>
+                <li class="toc-sub"><span>A Generation of Artists in Transition</span></li>
+                <li class="toc-sub"><span>Diary of an Era – Nguyễn Minh Quang</span></li>
+                <li class="toc-sub"><span>M.A – Veronika Radulovic</span></li>
+                <li class="toc-sub"><span>Form Perception Consciousness – Lê Nguyễn Minh Như</span></li>
+                <li class="toc-chapter"><span>II. Journey of Monochromatic Blue</span><span>20</span></li>
+                <li class="toc-sub"><span>Migration and Creative Acts: Thinking Beyond Borders</span></li>
+                <li class="toc-sub"><span>The “Human face” Painting – Phạm Toàn</span></li>
+                <li class="toc-sub"><span>Art that opens the five senses</span></li>
+                <li class="toc-sub"><span>Refuge in Art · Overpainting: an act of return</span></li>
+                <li class="toc-chapter"><span>III. Art Without Constraints</span><span>84</span></li>
+                <li class="toc-sub"><span>Who Put the Painter in a Frame?</span></li>
+                <li class="toc-sub"><span>Contemplative Sculpture – Phạm Đình Tiến</span></li>
+                <li class="toc-chapter"><span>IV. “Post-Doi Moi” Signals</span><span>98</span></li>
+                <li class="toc-sub"><span>Decentralized Art · Beyond Definition</span></li>
+                <li class="toc-sub"><span>Comedian and the Banana · “Blue Book”</span></li>
+              </ul>
+            </div>
+
+            <div class="spread-gutter" aria-hidden="true"></div>
+
+            <div class="spread-page spread-page--right">
+              <div class="spread-page-head">
+                <span class="spread-kicker">Tiếng Việt</span>
+                <h3>Mục lục</h3>
+              </div>
+              <ul class="toc-list">
+                <li class="toc-front"><span>Lời nói đầu</span><span>—</span></li>
+                <li class="toc-front"><span>Chú thích thuật ngữ nghệ thuật</span><span>—</span></li>
+                <li class="toc-chapter"><span>I. Ánh sáng đơn sắc</span><span>1</span></li>
+                <li class="toc-sub"><span>Thế hệ nghệ sĩ giao thời</span></li>
+                <li class="toc-sub"><span>Nhật ký một thời kỳ – Nguyễn Minh Quang</span></li>
+                <li class="toc-sub"><span>M.A – Veronika Radulovic</span></li>
+                <li class="toc-sub"><span>Hình Đắc Ý – Lê Nguyễn Minh Như</span></li>
+                <li class="toc-chapter"><span>II. Hành trình đơn sắc lam</span><span>20</span></li>
+                <li class="toc-sub"><span>Di trú và sáng tạo: hành vi vượt biên tư tưởng</span></li>
+                <li class="toc-sub"><span>Bức họa Mặt người – Phạm Toàn</span></li>
+                <li class="toc-sub"><span>Nghệ thuật khai mở ngũ quan</span></li>
+                <li class="toc-sub"><span>Trú ẩn trong nghệ thuật · Vẽ đè: thao tác hồi quy</span></li>
+                <li class="toc-chapter"><span>III. Nghệ thuật không ràng buộc</span><span>84</span></li>
+                <li class="toc-sub"><span>Ai đã đặt họa sĩ vào khung?</span></li>
+                <li class="toc-sub"><span>Điêu khắc suy tưởng – Phạm Đình Tiến</span></li>
+                <li class="toc-chapter"><span>IV. Tín hiệu “Hậu Đổi Mới”</span><span>98</span></li>
+                <li class="toc-sub"><span>Nghệ thuật phi trung tâm · Bên ngoài định dạng</span></li>
+                <li class="toc-sub"><span>Comedian và Chuối xanh · “Sách xanh”</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Spread 2: Dual Edition Showcase -->
+          <div class="book-spread book-spread--paper" data-spread-panel="1" role="tabpanel" hidden>
+            <div class="spread-page spread-page--left edition-panel">
+              <img src="assets/tbon-hc.png" alt="The Blues of Now - Bìa cứng" class="edition-img">
+              <div class="edition-info">
+                <span class="edition-kicker">Hardcover Edition</span>
+                <h3>Bìa cứng</h3>
+                <p>Thiết kế bìa với tác phẩm điêu khắc đơn sắc lam, định hình diện mạo lưu trữ bền lâu cho bộ sưu tập sách nghệ thuật.</p>
+              </div>
+            </div>
+            <div class="spread-gutter spread-gutter--paper" aria-hidden="true"></div>
+            <div class="spread-page spread-page--right edition-panel">
+              <img src="assets/tbon-sc.png" alt="The Blues of Now - Bìa mềm" class="edition-img">
+              <div class="edition-info">
+                <span class="edition-kicker">Softcover Edition</span>
+                <h3>Bìa mềm</h3>
+                <p>Phiên bản bìa mềm với minh họa hoa hồng xanh lam đậm chất hội họa — gọn nhẹ, dễ mang theo khi đọc và nghiên cứu.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spread 3: Editorial Structure & Themes -->
+          <div class="book-spread book-spread--paper" data-spread-panel="2" role="tabpanel" hidden>
+            <div class="spread-page spread-page--left essay-panel">
+              <span class="edition-kicker">Phần I–II · Thực hành đơn sắc</span>
+              <h3>Ánh sáng đơn sắc &amp; Hành trình màu lam</h3>
+              <p>
+                Ấn phẩm mở đầu bằng bối cảnh một thế hệ nghệ sĩ Việt Nam thời kỳ giao thời (từ Đại học Mỹ thuật Hà Nội thập niên 1990), kết hợp đối thoại giữa tư liệu lưu trữ, bài viết phê bình của các tác giả như <strong>Veronika Radulovic</strong>, <strong>Lê Nguyễn Minh Như</strong>, <strong>Phạm Toàn</strong> và <strong>Phạm Đình Tiến</strong>.
+              </p>
+              <div class="theme-chips">
+                <span>Monochrome Light</span>
+                <span>Overpainting</span>
+                <span>Refuge in Art</span>
+              </div>
+            </div>
+            <div class="spread-gutter spread-gutter--paper" aria-hidden="true"></div>
+            <div class="spread-page spread-page--right essay-panel">
+              <span class="edition-kicker">Phần III–IV · Đối thoại đương đại</span>
+              <h3>Nghệ thuật phi trung tâm &amp; Tín hiệu “Hậu Đổi Mới”</h3>
+              <p>
+                Phần sau của sách mở rộng sang những câu hỏi về khung giới nghệ thuật đương đại: từ <em>Decentralized Art / Nghệ thuật phi trung tâm</em>, tác phẩm <em>The Metamorphosis | Biến Hình</em> (2025, chất liệu tổng hợp, 80×80 cm), đến tranh luận quanh giá trị và tính phiếm định trong nghệ thuật hôm nay.
+              </p>
+              <div class="theme-chips">
+                <span>Decentralized Art</span>
+                <span>Post-Doi Moi Signals</span>
+                <span>Song ngữ Anh – Việt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spread 4: Colophon -->
+          <div class="book-spread book-spread--colophon" data-spread-panel="3" role="tabpanel" hidden>
+            <div class="spread-page spread-page--left colophon-page">
+              <span class="edition-kicker">Colophon · Thông tin xuất bản</span>
+              <h3>HIỆN TẠI MÀU LAM</h3>
+              <dl class="colophon-list">
+                <div><dt>Chịu trách nhiệm xuất bản</dt><dd>Phó giám đốc — Nguyễn Trí Dũng</dd></div>
+                <div><dt>Biên tập</dt><dd>Cổ Thanh Tuấn</dd></div>
+                <div><dt>Biên dịch</dt><dd>Nguyễn Minh Nguyệt Anh<br>Nguyễn Đức Bình Minh</dd></div>
+                <div><dt>Trình bày</dt><dd>Thiên Ân</dd></div>
+                <div><dt>Sửa bản in</dt><dd>Tuyết Linh</dd></div>
+              </dl>
+            </div>
+            <div class="spread-gutter spread-gutter--paper" aria-hidden="true"></div>
+            <div class="spread-page spread-page--right colophon-page colophon-right">
+              <div class="colophon-block">
+                <span class="edition-kicker">Nhà xuất bản</span>
+                <p class="colophon-org">NHÀ XUẤT BẢN MỸ THUẬT</p>
+                <p>44B Hàm Long, Hoàn Kiếm, Hà Nội<br>Điện thoại: 024.39449078<br>Fax: 024.39438133</p>
+              </div>
+              <div class="colophon-divider" aria-hidden="true"></div>
+              <div class="colophon-block">
+                <span class="edition-kicker">Liên kết xuất bản &amp; phát hành</span>
+                <p class="colophon-org">CÔNG TY TNHH KỲ CHƯƠNG DI NGHỆ</p>
+                <p>Email: kychuongdinghe@gmail.com<br>Zalo: 0838 138 098</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spread-nav-bar">
+          <button type="button" class="spread-arrow" id="spreadPrev" aria-label="Trang trước">← Trang trước</button>
+          <span class="spread-counter" id="spreadCounter">01 / 04</span>
+          <button type="button" class="spread-arrow" id="spreadNext" aria-label="Trang sau">Trang sau →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLISHING SERVICES & QUOTE CALCULATOR -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">04</span>
+            <h2 class="section-heading" data-i18n="servicesHeading">Dịch vụ xuất bản &amp; Ước tính chi phí</h2>
+            <p class="section-subtitle" data-i18n="servicesSubtitle">
+              Chọn thể loại, số trang dự kiến và các hạng mục bạn cần để xem báo giá cơ sở ngay lập tức.
+            </p>
+          </div>
+          <div class="preset-group" role="group" aria-label="Chọn nhanh gói dịch vụ">
+            <button type="button" class="preset-btn" data-preset="standard" data-i18n="presetStandard">Gói cơ bản</button>
+            <button type="button" class="preset-btn" data-preset="full" data-i18n="presetFull">Gói trọn gói</button>
+            <button type="button" class="preset-btn" data-preset="clear" data-i18n="presetClear">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Form Card -->
+          <div class="calc-card">
+            <div class="calc-block">
+              <div class="calc-block-head">
+                <h3 class="calc-title" data-i18n="calcStep1Title">Thông tin bản thảo</h3>
+                <p class="calc-note" data-i18n="calcStep1Note">Ba thông tin bắt buộc để tính chi phí cơ sở.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="theloai" data-i18n="labelCategory">Thể loại</label>
+                <select id="theloai">
+                  <option value="van_hoc">Sách văn học</option>
+                  <option value="tu_truyen">Tự truyện</option>
+                  <option value="ky_nang">Sách kỹ năng sống</option>
+                  <option value="nghien_cuu">Sách nghiên cứu</option>
+                  <option value="chuyen_mon">Sách chuyên môn</option>
+                  <option value="artist_book">Sách nghệ thuật (Artist book)</option>
+                  <option value="luu_hanh_noi_bo">Sách lưu hành nội bộ</option>
+                  <option value="catalogue">Catalogue / Publication</option>
+                  <option value="khac">Các thể loại khác</option>
+                </select>
+              </div>
+
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="sotrang" data-i18n="labelPages">Số trang dự kiến</label>
+                  <input type="number" id="sotrang" min="0" value="200" step="10">
+                  <p class="hint" data-i18n="hintPages">Trang Word khổ A4, font Times New Roman 12</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="soluong" data-i18n="labelCopies">Số lượng bản in</label>
+                  <input type="number" id="soluong" min="100" value="100" step="50">
+                  <p class="hint">
+                    <span data-i18n="hintCopies">Tối thiểu 100 bản</span>
+                    <span id="discountBadge" class="discount-badge" hidden></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <div class="calc-block-head">
+                <h3 class="calc-title" data-i18n="calcStep2Title">Dịch vụ tùy chọn</h3>
+                <p class="calc-note" data-i18n="calcStep2Note">
+                  Chọn những dịch vụ bạn cần để xác định mức giá cơ sở. Giá thực tế phụ thuộc vào yêu cầu riêng, chất lượng bản thảo và biến động chi phí thị trường.
+                </p>
+              </div>
+
+              <div class="service-list">
+                <label class="service-row" for="svc_mentor">
+                  <input type="checkbox" id="svc_mentor">
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Dịch vụ tư vấn bản thảo</span>
+                    <span class="service-hint">Bao gồm thẩm định và hỗ trợ định hướng bản thảo chưa hoàn thiện</span>
+                  </span>
+                  <span class="service-price" id="price_mentor">—</span>
+                </label>
+
+                <label class="service-row" for="svc_giayphep">
+                  <input type="checkbox" id="svc_giayphep" checked>
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Giấy phép xuất bản</span>
+                    <span class="service-hint" id="hint_giayphep">Thủ tục cấp phép xuất bản chính thức</span>
+                  </span>
+                  <span class="service-price" id="price_giayphep">—</span>
+                </label>
+
+                <label class="service-row" for="svc_bientap">
+                  <input type="checkbox" id="svc_bientap" checked>
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Biên tập bản thảo</span>
+                  </span>
+                  <span class="service-price" id="price_bientap">—</span>
+                </label>
+
+                <label class="service-row" for="svc_dantrang">
+                  <input type="checkbox" id="svc_dantrang" checked>
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Dàn trang</span>
+                  </span>
+                  <span class="service-price" id="price_dantrang">—</span>
+                </label>
+
+                <label class="service-row" for="svc_bia">
+                  <input type="checkbox" id="svc_bia" checked>
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Bìa sách</span>
+                    <span class="service-hint">Tùy vào yêu cầu vẽ hoặc thiết kế</span>
+                  </span>
+                  <span class="service-price" id="price_bia">—</span>
+                </label>
+
+                <label class="service-row" for="svc_soatbong">
+                  <input type="checkbox" id="svc_soatbong">
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Soát bông</span>
+                  </span>
+                  <span class="service-price" id="price_soatbong">—</span>
+                </label>
+
+                <label class="service-row" for="svc_soatin">
+                  <input type="checkbox" id="svc_soatin">
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">Soát in</span>
+                  </span>
+                  <span class="service-price" id="price_soatin">—</span>
+                </label>
+
+                <label class="service-row" for="svc_inan">
+                  <input type="checkbox" id="svc_inan" checked>
+                  <span class="service-check" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">In ấn</span>
+                    <span class="service-hint">Tùy vào quy cách (khổ, ruột, bìa, gia công thành phẩm) và số lượng bản in</span>
+                  </span>
+                  <span class="service-price" id="price_inan">—</span>
+                </label>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer" data-i18n="calcDisclaimer">
+              Giá trên chỉ mang tính tham khảo, giá cuối cùng sẽ được xác nhận sau khi Kỳ Chương thẩm định bản thảo và trao đổi chi tiết cụ thể. Chi phí chưa bao gồm VAT.
+            </p>
+          </div>
+
+          <!-- Sticky Receipt Panel -->
+          <aside class="receipt" aria-live="polite">
+            <div class="receipt-head">
+              <h3 data-i18n="receiptTitle">Báo giá tạm tính</h3>
+              <p class="receipt-sub" data-i18n="receiptSub">Cập nhật theo lựa chọn của bạn</p>
+            </div>
+
+            <div class="meta-info" id="metaInfo"></div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-lines" id="lines"></div>
+
+            <div class="total-row">
+              <div>
+                <div class="total-label" data-i18n="receiptTotal">TỔNG CỘNG</div>
+                <div class="unit-cost" id="unitCost"></div>
+              </div>
+              <div class="total-value" id="total">0 đ</div>
+            </div>
+
+            <a href="#" class="btn btn-oxblood receipt-cta" id="contactBtn" data-i18n="receiptCta">
+              Liên hệ qua Email
+            </a>
+
+            <div class="receipt-secondary">
+              <button type="button" class="btn-receipt-sec" id="copyQuoteBtn" data-i18n="copyQuote">Sao chép báo giá</button>
+              <a href="https://zalo.me/0838138098" target="_blank" rel="noopener" class="btn-receipt-sec">Nhắn Zalo</a>
+            </div>
+
+            <p class="attach-note">
+              Nhấn nút trên sẽ mở email tới <b>kychuongdinghe@gmail.com</b> kèm sẵn nội dung báo giá bạn vừa chọn.
+              Sau khi cửa sổ soạn thư mở ra, vui lòng <b>đính kèm file bản thảo (dưới 50MB)</b> trước khi gửi.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand brand--light">
+            <svg class="brand-mark" viewBox="0 0 64 56" width="32" height="28" aria-hidden="true" fill="currentColor">
+              <polygon points="16,18 28,6 28,42 16,54" />
+              <polygon points="48,18 36,6 36,42 48,54" />
+              <polygon points="4,22 18,8 22,12 8,26" />
+              <polygon points="60,22 46,8 42,12 56,26" />
+              <rect x="6" y="30" width="2.6" height="2.6" />
+              <rect x="10.8" y="30" width="2.6" height="2.6" />
+              <rect x="50.6" y="30" width="2.6" height="2.6" />
+              <rect x="55.4" y="30" width="2.6" height="2.6" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">KỲ CHƯƠNG</span>
+              <span class="brand-sub">Công ty TNHH Kỳ Chương Di Nghệ</span>
+            </span>
+          </a>
+          <p class="footer-desc" data-i18n="footerDesc">
+            Tuyển chọn, biên tập, thiết kế, xuất bản và phát hành sách nghệ thuật, sách nghiên cứu và ấn phẩm độc lập.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerNavTitle">Điều hướng</h4>
+          <ul>
+            <li><a href="#about" data-i18n="navAbout">Về Kỳ Chương</a></li>
+            <li><a href="#books" data-i18n="navBooks">Ấn phẩm</a></li>
+            <li><a href="#preview" data-i18n="navPreview">Đọc thử</a></li>
+            <li><a href="#services" data-i18n="navServices">Dịch vụ xuất bản</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerPolicyTitle">Chính sách</h4>
+          <ul>
+            <li><button type="button" class="footer-policy-link" data-open-policy="thanh-toan">Phương thức thanh toán</button></li>
+            <li><button type="button" class="footer-policy-link" data-open-policy="van-chuyen">Vận chuyển &amp; giao nhận</button></li>
+            <li><button type="button" class="footer-policy-link" data-open-policy="doi-tra">Đổi trả &amp; hoàn tiền</button></li>
+            <li><button type="button" class="footer-policy-link" data-open-policy="bao-hanh">Bảo hành &amp; hỗ trợ</button></li>
+            <li><button type="button" class="footer-policy-link" data-open-policy="bao-mat">Chính sách bảo mật</button></li>
+            <li><button type="button" class="footer-policy-link" data-open-policy="dieu-khoan">Điều khoản mua hàng &amp; dịch vụ</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactTitle">Liên hệ</h4>
+          <ul>
+            <li><a href="mailto:kychuongdinghe@gmail.com">kychuongdinghe@gmail.com</a></li>
+            <li><a href="https://zalo.me/0838138098" target="_blank" rel="noopener">Zalo: 0838 138 098</a></li>
+            <li class="footer-socials">
+              <a href="https://www.facebook.com/kychuongbooks" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.instagram.com/kychuongbooks/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.threads.com/@kychuongbooks" target="_blank" rel="noopener">Threads</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Bản quyền nội dung thuộc Công ty TNHH Kỳ Chương Di Nghệ.</p>
+        <p class="footer-right-note">Thiết kế tối giản · Chú trọng nội dung &amp; hình thức</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POLICY MODAL -->
+  <div class="modal-backdrop" id="policyModal" hidden role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <span class="edition-kicker">Kỳ Chương Di Nghệ</span>
+          <h2 id="policyModalTitle">Chính sách &amp; Điều khoản</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="policyModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="policy-modal-body">
+        <nav class="policy-tabs" aria-label="Danh mục chính sách">
+          <button type="button" class="policy-tab is-active" data-policy-tab="thanh-toan">Thanh toán</button>
+          <button type="button" class="policy-tab" data-policy-tab="van-chuyen">Vận chuyển</button>
+          <button type="button" class="policy-tab" data-policy-tab="doi-tra">Đổi trả &amp; hoàn tiền</button>
+          <button type="button" class="policy-tab" data-policy-tab="bao-hanh">Bảo hành &amp; hỗ trợ</button>
+          <button type="button" class="policy-tab" data-policy-tab="bao-mat">Bảo mật</button>
+          <button type="button" class="policy-tab" data-policy-tab="dieu-khoan">Điều khoản</button>
+        </nav>
+        <div class="policy-content" id="policyContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-backdrop" id="searchModal" hidden role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-panel modal-panel--search">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Tìm ấn phẩm, dịch vụ xuất bản, chính sách..." aria-label="Tìm kiếm nội dung">
+        <button type="button" class="modal-close" data-close-modal="searchModal" aria-label="Đóng">×</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-foot" id="searchModalTitle">Nhấn Esc để đóng · Ctrl+K để mở nhanh</div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
