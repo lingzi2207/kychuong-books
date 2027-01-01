@@ -227,7 +227,17 @@
   const header = document.getElementById('siteHeader');
   window.addEventListener('scroll', () => {
     header.classList.toggle('is-scrolled', window.scrollY > 12);
+    updateHeaderTone();
   }, { passive: true });
+
+  // On the home page the header wears the book colour until the hero has passed
+  const heroSection = document.querySelector('.hero');
+  function updateHeaderTone() {
+    if (!heroSection) return;
+    header.classList.toggle('is-over-hero', heroSection.getBoundingClientRect().bottom > header.offsetHeight + 24);
+  }
+  window.addEventListener('resize', updateHeaderTone);
+  updateHeaderTone();
 
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -272,6 +282,7 @@
       tag: 'Thông báo phát hành · Bìa cứng',
       title: 'The Blues of Now — Hiện tại màu lam',
       author: 'Nguyễn Minh Quang · NXB Mỹ Thuật & Kỳ Chương',
+      theme: 'tbon-hc',
       img: 'assets/tbon-hc.png',
       alt: 'The Blues of Now - Hiện tại màu lam (Bìa cứng)',
       preview: '#preview',
@@ -282,6 +293,7 @@
       tag: 'Thông báo phát hành · Bìa mềm',
       title: 'The Blues of Now — Hiện tại màu lam',
       author: 'Nguyễn Minh Quang · NXB Mỹ Thuật & Kỳ Chương',
+      theme: 'tbon-sc',
       img: 'assets/tbon-sc.png',
       alt: 'The Blues of Now - Hiện tại màu lam (Bìa mềm)',
       preview: '#preview',
@@ -293,6 +305,7 @@
       tag: 'Ấn phẩm chọn lọc',
       title: "The other's dream",
       author: 'Lê Nguyễn Minh Như · Kỳ Chương Di Nghệ',
+      theme: 'tod',
       img: 'assets/tod.png',
       alt: "The other's dream — Lê Nguyễn Minh Như",
       preview: 'https://www.facebook.com/share/p/1ECTckV56v/',
@@ -310,15 +323,27 @@
   const heroFahasa = document.getElementById('heroBookFahasa');
   const heroTabs = document.querySelectorAll('.showcase-tab');
 
+  // "Title — Subtitle": same words, the part after the dash is set smaller
+  function renderHeroTitle(title) {
+    const [main, sub] = title.split(' — ');
+    heroTitle.textContent = main;
+    if (!sub) return;
+    const span = document.createElement('span');
+    span.className = 'showcase-title-sub';
+    span.textContent = `— ${sub}`;
+    heroTitle.append(' ', span);
+  }
+
   function setHeroBook(idx) {
     const book = HERO_BOOKS[idx];
     if (!book || !heroImg) return;
+    document.body.dataset.heroTheme = book.theme; // colours live in styles.css
     heroImg.classList.add('is-swapping');
     setTimeout(() => {
       heroImg.src = book.img;
       heroImg.alt = book.alt;
       heroTag.textContent = book.tag;
-      heroTitle.textContent = book.title;
+      renderHeroTitle(book.title);
       heroAuthor.textContent = book.author;
       heroPreview.href = book.preview;
       if (book.previewExternal) {
