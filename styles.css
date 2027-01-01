@@ -2323,3 +2323,18 @@ button, input, select {
     padding-left: 33px;
   }
 }
+
+/* Very small phones: keep the header on one line */
+@media (max-width: 350px) {
+  .container {
+    padding: 0 14px;
+  }
+  .header-inner,
+  .header-actions {
+    gap: 6px;
+  }
+  .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+}
