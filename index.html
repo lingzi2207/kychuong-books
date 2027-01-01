@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102">
+  <link rel="stylesheet" href="styles.css?v=20270103">
 </head>
 <body>
 
@@ -126,7 +126,7 @@
         <div class="hero-bar">
           <div class="hero-cta">
             <a href="#books" class="btn btn-primary" data-i18n="heroCtaBooks">Khám phá ấn phẩm</a>
-            <a href="#services" class="btn btn-outline" data-i18n="heroCtaQuote">Ước tính chi phí xuất bản</a>
+            <a href="bao-gia.html" class="btn btn-outline" data-i18n="heroCtaQuote">Ước tính chi phí xuất bản</a>
           </div>
 
           <div class="hero-meta">
@@ -450,190 +450,28 @@
       </div>
     </section>
 
-    <!-- PUBLISHING SERVICES & QUOTE CALCULATOR -->
+    <!-- PUBLISHING SERVICES (calculator lives in bao-gia.html) -->
     <section class="section services-section" id="services">
       <div class="container">
-        <div class="section-head">
-          <div>
+        <div class="services-intro">
+          <div class="services-intro-text">
             <span class="section-index">04</span>
             <h2 class="section-heading" data-i18n="servicesHeading">Dịch vụ xuất bản &amp; Ước tính chi phí</h2>
             <p class="section-subtitle" data-i18n="servicesSubtitle">
               Chọn thể loại, số trang dự kiến và các hạng mục bạn cần để xem báo giá cơ sở ngay lập tức.
             </p>
+            <a href="bao-gia.html" class="btn btn-primary" data-i18n="heroCtaQuote">Ước tính chi phí xuất bản</a>
           </div>
-          <div class="preset-group" role="group" aria-label="Chọn nhanh gói dịch vụ">
-            <button type="button" class="preset-btn" data-preset="standard" data-i18n="presetStandard">Gói cơ bản</button>
-            <button type="button" class="preset-btn" data-preset="full" data-i18n="presetFull">Gói trọn gói</button>
-            <button type="button" class="preset-btn" data-preset="clear" data-i18n="presetClear">Bỏ chọn</button>
-          </div>
-        </div>
-
-        <div class="calc-layout">
-          <!-- Form Card -->
-          <div class="calc-card">
-            <div class="calc-block">
-              <div class="calc-block-head">
-                <h3 class="calc-title" data-i18n="calcStep1Title">Thông tin bản thảo</h3>
-                <p class="calc-note" data-i18n="calcStep1Note">Ba thông tin bắt buộc để tính chi phí cơ sở.</p>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="theloai" data-i18n="labelCategory">Thể loại</label>
-                <select id="theloai">
-                  <option value="van_hoc">Sách văn học</option>
-                  <option value="tu_truyen">Tự truyện</option>
-                  <option value="ky_nang">Sách kỹ năng sống</option>
-                  <option value="nghien_cuu">Sách nghiên cứu</option>
-                  <option value="chuyen_mon">Sách chuyên môn</option>
-                  <option value="artist_book">Sách nghệ thuật (Artist book)</option>
-                  <option value="luu_hanh_noi_bo">Sách lưu hành nội bộ</option>
-                  <option value="catalogue">Catalogue / Publication</option>
-                  <option value="khac">Các thể loại khác</option>
-                </select>
-              </div>
-
-              <div class="field-pair">
-                <div class="field">
-                  <label class="field-label" for="sotrang" data-i18n="labelPages">Số trang dự kiến</label>
-                  <input type="number" id="sotrang" min="0" value="200" step="10">
-                  <p class="hint" data-i18n="hintPages">Trang Word khổ A4, font Times New Roman 12</p>
-                </div>
-                <div class="field">
-                  <label class="field-label" for="soluong" data-i18n="labelCopies">Số lượng bản in</label>
-                  <input type="number" id="soluong" min="100" value="100" step="50">
-                  <p class="hint">
-                    <span data-i18n="hintCopies">Tối thiểu 100 bản</span>
-                    <span id="discountBadge" class="discount-badge" hidden></span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-block">
-              <div class="calc-block-head">
-                <h3 class="calc-title" data-i18n="calcStep2Title">Dịch vụ tùy chọn</h3>
-                <p class="calc-note" data-i18n="calcStep2Note">
-                  Chọn những dịch vụ bạn cần để xác định mức giá cơ sở. Giá thực tế phụ thuộc vào yêu cầu riêng, chất lượng bản thảo và biến động chi phí thị trường.
-                </p>
-              </div>
-
-              <div class="service-list">
-                <label class="service-row" for="svc_mentor">
-                  <input type="checkbox" id="svc_mentor">
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Dịch vụ tư vấn bản thảo</span>
-                    <span class="service-hint">Bao gồm thẩm định và hỗ trợ định hướng bản thảo chưa hoàn thiện</span>
-                  </span>
-                  <span class="service-price" id="price_mentor">—</span>
-                </label>
-
-                <label class="service-row" for="svc_giayphep">
-                  <input type="checkbox" id="svc_giayphep" checked>
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Giấy phép xuất bản</span>
-                    <span class="service-hint" id="hint_giayphep">Thủ tục cấp phép xuất bản chính thức</span>
-                  </span>
-                  <span class="service-price" id="price_giayphep">—</span>
-                </label>
-
-                <label class="service-row" for="svc_bientap">
-                  <input type="checkbox" id="svc_bientap" checked>
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Biên tập bản thảo</span>
-                  </span>
-                  <span class="service-price" id="price_bientap">—</span>
-                </label>
-
-                <label class="service-row" for="svc_dantrang">
-                  <input type="checkbox" id="svc_dantrang" checked>
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Dàn trang</span>
-                  </span>
-                  <span class="service-price" id="price_dantrang">—</span>
-                </label>
-
-                <label class="service-row" for="svc_bia">
-                  <input type="checkbox" id="svc_bia" checked>
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Bìa sách</span>
-                    <span class="service-hint">Tùy vào yêu cầu vẽ hoặc thiết kế</span>
-                  </span>
-                  <span class="service-price" id="price_bia">—</span>
-                </label>
-
-                <label class="service-row" for="svc_soatbong">
-                  <input type="checkbox" id="svc_soatbong">
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Soát bông</span>
-                  </span>
-                  <span class="service-price" id="price_soatbong">—</span>
-                </label>
-
-                <label class="service-row" for="svc_soatin">
-                  <input type="checkbox" id="svc_soatin">
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">Soát in</span>
-                  </span>
-                  <span class="service-price" id="price_soatin">—</span>
-                </label>
-
-                <label class="service-row" for="svc_inan">
-                  <input type="checkbox" id="svc_inan" checked>
-                  <span class="service-check" aria-hidden="true"></span>
-                  <span class="service-text">
-                    <span class="service-name">In ấn</span>
-                    <span class="service-hint">Tùy vào quy cách (khổ, ruột, bìa, gia công thành phẩm) và số lượng bản in</span>
-                  </span>
-                  <span class="service-price" id="price_inan">—</span>
-                </label>
-              </div>
-            </div>
-
-            <p class="calc-disclaimer" data-i18n="calcDisclaimer">
-              Giá trên chỉ mang tính tham khảo, giá cuối cùng sẽ được xác nhận sau khi Kỳ Chương thẩm định bản thảo và trao đổi chi tiết cụ thể. Chi phí chưa bao gồm VAT.
-            </p>
-          </div>
-
-          <!-- Sticky Receipt Panel -->
-          <aside class="receipt" aria-live="polite">
-            <div class="receipt-head">
-              <h3 data-i18n="receiptTitle">Báo giá tạm tính</h3>
-              <p class="receipt-sub" data-i18n="receiptSub">Cập nhật theo lựa chọn của bạn</p>
-            </div>
-
-            <div class="meta-info" id="metaInfo"></div>
-            <div class="receipt-divider"></div>
-            <div class="receipt-lines" id="lines"></div>
-
-            <div class="total-row">
-              <div>
-                <div class="total-label" data-i18n="receiptTotal">TỔNG CỘNG</div>
-                <div class="unit-cost" id="unitCost"></div>
-              </div>
-              <div class="total-value" id="total">0 đ</div>
-            </div>
-
-            <a href="#" class="btn btn-oxblood receipt-cta" id="contactBtn" data-i18n="receiptCta">
-              Liên hệ qua Email
-            </a>
-
-            <div class="receipt-secondary">
-              <button type="button" class="btn-receipt-sec" id="copyQuoteBtn" data-i18n="copyQuote">Sao chép báo giá</button>
-              <a href="https://zalo.me/0838138098" target="_blank" rel="noopener" class="btn-receipt-sec">Nhắn Zalo</a>
-            </div>
-
-            <p class="attach-note">
-              Nhấn nút trên sẽ mở email tới <b>kychuongdinghe@gmail.com</b> kèm sẵn nội dung báo giá bạn vừa chọn.
-              Sau khi cửa sổ soạn thư mở ra, vui lòng <b>đính kèm file bản thảo (dưới 50MB)</b> trước khi gửi.
-            </p>
-          </aside>
+          <ul class="services-names">
+            <li>Dịch vụ tư vấn bản thảo</li>
+            <li>Giấy phép xuất bản</li>
+            <li>Biên tập bản thảo</li>
+            <li>Dàn trang</li>
+            <li>Bìa sách</li>
+            <li>Soát bông</li>
+            <li>Soát in</li>
+            <li>In ấn</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -752,6 +590,6 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=20270102"></script>
+  <script src="app.js?v=20270103"></script>
 </body>
 </html>

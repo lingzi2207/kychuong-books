@@ -3,7 +3,8 @@
 Bộ mã nguồn tĩnh gồm HTML/CSS/JS thuần, tối ưu để host trên **GitHub Pages** (`lingzi2207.github.io/kychuong-books`) và nhúng toàn trang (**Full page embed**) vào Google Sites `https://sites.google.com/view/kychuongbooks`.
 
 ## Cấu trúc thư mục
-- `index.html` — Toàn bộ cấu trúc trang (Hero trưng bày sách, Về Kỳ Chương, Ấn phẩm, Đọc thử song ngữ, Báo giá xuất bản, Modal Chính sách & Tìm kiếm)
+- `index.html` — Toàn bộ cấu trúc trang (Hero trưng bày sách, Về Kỳ Chương, Ấn phẩm, Đọc thử song ngữ, giới thiệu Dịch vụ, Modal Chính sách & Tìm kiếm)
+- `bao-gia.html` — Trang riêng cho bảng ước tính chi phí xuất bản
 - `styles.css` — Hệ thống màu sắc & typography (`Newsreader` + `IBM Plex Sans`)
 - `app.js` — Logic chuyển ngữ `VI / EN`, lọc sách, chuyển trang đọc thử, tính báo giá chính xác và modal chính sách
 - `assets/` — Ảnh bìa sách gốc nền trong suốt (`tbon-hc.png`, `tbon-sc.png`, `tod.png`)

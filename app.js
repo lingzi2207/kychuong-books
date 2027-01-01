@@ -182,11 +182,44 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.lang === lang);
     });
+    // Links between index.html and bao-gia.html carry the language along
+    document.querySelectorAll('a[href^="index.html"], a[href^="bao-gia.html"]').forEach(a => {
+      const [path, hash] = a.getAttribute('href').split('#');
+      a.setAttribute('href', pageUrl(path.split('?')[0], hash));
+    });
+  }
+
+  // The language travels in the URL as well as localStorage, because storage
+  // can be blocked when the site is embedded in Google Sites.
+  function pageUrl(page, hash, params = {}) {
+    const query = new URLSearchParams(params);
+    if (currentLang !== 'vi') query.set('lang', currentLang);
+    const qs = query.toString();
+    return page + (qs ? `?${qs}` : '') + (hash ? `#${hash}` : '');
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+
+  function savedLanguage() {
+    let lang = urlParams.get('lang');
+    try { lang = lang || localStorage.getItem('kc-lang'); } catch {}
+    return Object.hasOwn(I18N, lang) ? lang : 'vi';
+  }
+
+  function chooseLanguage(lang) {
+    applyLanguage(lang);
+    try { localStorage.setItem('kc-lang', lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    if (lang !== 'vi') url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch {}
   }
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => chooseLanguage(btn.dataset.lang));
   });
+
+  applyLanguage(savedLanguage());
 
   /* -----------------------------
      2. Sticky Header & Mobile Drawer
@@ -279,7 +312,7 @@
 
   function setHeroBook(idx) {
     const book = HERO_BOOKS[idx];
-    if (!book) return;
+    if (!book || !heroImg) return;
     heroImg.classList.add('is-swapping');
     setTimeout(() => {
       heroImg.src = book.img;
@@ -339,6 +372,7 @@
   let currentSpread = 0;
 
   function showSpread(index) {
+    if (!totalSpreads) return;
     currentSpread = (index + totalSpreads) % totalSpreads;
     spreadTabs.forEach((t, i) => {
       const active = i === currentSpread;
@@ -356,253 +390,259 @@
   spreadTabs.forEach(tab => {
     tab.addEventListener('click', () => showSpread(Number(tab.dataset.spread)));
   });
-  document.getElementById('spreadPrev').addEventListener('click', () => showSpread(currentSpread - 1));
-  document.getElementById('spreadNext').addEventListener('click', () => showSpread(currentSpread + 1));
+  document.getElementById('spreadPrev')?.addEventListener('click', () => showSpread(currentSpread - 1));
+  document.getElementById('spreadNext')?.addEventListener('click', () => showSpread(currentSpread + 1));
 
   /* -----------------------------
-     7. Publishing Cost Calculator (EXACT formula from kychuongdinghe.github.io/bao-gia-ky-chuong/)
+     7. Publishing Cost Calculator — bao-gia.html (EXACT formula from kychuongdinghe.github.io/bao-gia-ky-chuong/)
   ----------------------------- */
-  const CATEGORY_LABELS = {
-    van_hoc: 'Sách văn học',
-    tu_truyen: 'Tự truyện',
-    ky_nang: 'Sách kỹ năng sống',
-    nghien_cuu: 'Sách nghiên cứu',
-    chuyen_mon: 'Sách chuyên môn',
-    artist_book: 'Sách nghệ thuật (Artist book)',
-    luu_hanh_noi_bo: 'Sách lưu hành nội bộ',
-    catalogue: 'Catalogue / Publication',
-    khac: 'Các thể loại khác'
-  };
+  function initCalculator() {
+    if (!document.getElementById('theloai')) return; // only on bao-gia.html
 
-  const HIGH_EDIT_GROUP = new Set(['van_hoc', 'tu_truyen', 'ky_nang', 'nghien_cuu', 'chuyen_mon']);
-
-  function vnd(n) {
-    return Math.round(n).toLocaleString('vi-VN') + ' đ';
-  }
-
-  function getInputs() {
-    const theloai = document.getElementById('theloai').value;
-    let sotrang = parseInt(document.getElementById('sotrang').value, 10);
-    let soluong = parseInt(document.getElementById('soluong').value, 10);
-    if (isNaN(sotrang) || sotrang < 1) sotrang = 0;
-    if (isNaN(soluong) || soluong < 100) soluong = 100;
-    return { theloai, sotrang, soluong };
-  }
-
-  function computeAll() {
-    const { theloai, sotrang, soluong } = getInputs();
-
-    // Giấy phép xuất bản (catalogue = 0)
-    const giayphep = (theloai === 'catalogue') ? 0 : 10000000;
-
-    // Biên tập bản thảo
-    const bientapRate = HIGH_EDIT_GROUP.has(theloai) ? 25000 : 20000;
-    const bientap = bientapRate * sotrang;
-
-    // Dàn trang
-    const dantrangRate = (theloai === 'artist_book' || theloai === 'catalogue') ? 50000 : 10000;
-    const dantrang = dantrangRate * sotrang;
-
-    // Bìa sách
-    const bia = (theloai === 'artist_book' || theloai === 'catalogue') ? 5000000 : 3000000;
-
-    // Soát bông & Soát in
-    const soatbong = 6000 * sotrang;
-    const soatin = 6000 * sotrang;
-
-    // In ấn (giảm 10% mỗi 1000 bản, tối đa 50%)
-    let inanRate;
-    if (theloai === 'artist_book') {
-      inanRate = 180000;
-    } else {
-      inanRate = sotrang >= 200 ? 50000 : 30000;
-    }
-    const steps = Math.floor(soluong / 1000);
-    const discountPct = Math.min(steps * 10, 50);
-    const inan = inanRate * soluong * (1 - discountPct / 100);
-
-    // Tư vấn bản thảo: 10% tổng các dịch vụ khác được chọn, hoặc 20.000đ × số trang nếu chưa chọn gì
-    const baseIds = [
-      ['svc_giayphep', giayphep],
-      ['svc_bientap', bientap],
-      ['svc_dantrang', dantrang],
-      ['svc_bia', bia],
-      ['svc_soatbong', soatbong],
-      ['svc_soatin', soatin],
-      ['svc_inan', inan]
-    ];
-    const checkedServiceTotal = baseIds.reduce((sum, [id, val]) => {
-      const cb = document.getElementById(id);
-      return cb && cb.checked ? sum + val : sum;
-    }, 0);
-
-    const mentor = checkedServiceTotal > 0 ? checkedServiceTotal * 0.10 : 20000 * sotrang;
-
-    return {
-      theloai, sotrang, soluong, discountPct,
-      giayphep, bientap, dantrang, bia, soatbong, soatin, inan, mentor
+    const CATEGORY_LABELS = {
+      van_hoc: 'Sách văn học',
+      tu_truyen: 'Tự truyện',
+      ky_nang: 'Sách kỹ năng sống',
+      nghien_cuu: 'Sách nghiên cứu',
+      chuyen_mon: 'Sách chuyên môn',
+      artist_book: 'Sách nghệ thuật (Artist book)',
+      luu_hanh_noi_bo: 'Sách lưu hành nội bộ',
+      catalogue: 'Catalogue / Publication',
+      khac: 'Các thể loại khác'
     };
-  }
 
-  let lastQuoteText = '';
+    const HIGH_EDIT_GROUP = new Set(['van_hoc', 'tu_truyen', 'ky_nang', 'nghien_cuu', 'chuyen_mon']);
 
-  function renderCalc() {
-    const c = computeAll();
-    const categoryLabel = CATEGORY_LABELS[c.theloai];
-
-    // Hint for catalogue license
-    const hintGp = document.getElementById('hint_giayphep');
-    if (hintGp) {
-      hintGp.textContent = c.theloai === 'catalogue'
-        ? 'Miễn phí hạng mục giấy phép với Catalogue / Publication'
-        : 'Thủ tục cấp phép xuất bản chính thức';
+    function vnd(n) {
+      return Math.round(n).toLocaleString('vi-VN') + ' đ';
     }
 
-    // Volume discount badge
-    const discountBadge = document.getElementById('discountBadge');
-    if (c.discountPct > 0) {
-      discountBadge.hidden = false;
-      discountBadge.textContent = `Giảm ${c.discountPct}% phí in ấn`;
-    } else {
-      discountBadge.hidden = true;
+    function getInputs() {
+      const theloai = document.getElementById('theloai').value;
+      let sotrang = parseInt(document.getElementById('sotrang').value, 10);
+      let soluong = parseInt(document.getElementById('soluong').value, 10);
+      if (isNaN(sotrang) || sotrang < 1) sotrang = 0;
+      if (isNaN(soluong) || soluong < 100) soluong = 100;
+      return { theloai, sotrang, soluong };
     }
 
-    // Meta summary
-    document.getElementById('metaInfo').innerHTML = `
-      <div class="meta-row"><span>Thể loại</span><span class="m-val">${categoryLabel}</span></div>
-      <div class="meta-row"><span>Số trang</span><span class="m-val">${c.sotrang} trang</span></div>
-      <div class="meta-row"><span>Số lượng bản in</span><span class="m-val">${c.soluong.toLocaleString('vi-VN')} bản</span></div>
-    `;
+    function computeAll() {
+      const { theloai, sotrang, soluong } = getInputs();
 
-    const items = [
-      { id: 'svc_mentor', priceId: 'price_mentor', name: 'Tư vấn xuất bản', value: c.mentor },
-      { id: 'svc_giayphep', priceId: 'price_giayphep', name: 'Giấy phép xuất bản', value: c.giayphep },
-      { id: 'svc_bientap', priceId: 'price_bientap', name: 'Biên tập bản thảo', value: c.bientap },
-      { id: 'svc_dantrang', priceId: 'price_dantrang', name: 'Dàn trang', value: c.dantrang },
-      { id: 'svc_bia', priceId: 'price_bia', name: 'Bìa', value: c.bia },
-      { id: 'svc_soatbong', priceId: 'price_soatbong', name: 'Soát bông', value: c.soatbong },
-      { id: 'svc_soatin', priceId: 'price_soatin', name: 'Soát in', value: c.soatin },
-      { id: 'svc_inan', priceId: 'price_inan', name: 'In ấn', value: c.inan }
-    ];
+      // Giấy phép xuất bản (catalogue = 0)
+      const giayphep = (theloai === 'catalogue') ? 0 : 10000000;
 
-    const linesEl = document.getElementById('lines');
-    linesEl.innerHTML = '';
-    let total = 0;
-    const selectedLines = [];
+      // Biên tập bản thảo
+      const bientapRate = HIGH_EDIT_GROUP.has(theloai) ? 25000 : 20000;
+      const bientap = bientapRate * sotrang;
 
-    items.forEach(item => {
-      const cb = document.getElementById(item.id);
-      const priceEl = document.getElementById(item.priceId);
-      if (cb.checked) {
-        priceEl.textContent = vnd(item.value);
-        priceEl.classList.remove('is-unchecked');
-        total += item.value;
-        selectedLines.push(item);
+      // Dàn trang
+      const dantrangRate = (theloai === 'artist_book' || theloai === 'catalogue') ? 50000 : 10000;
+      const dantrang = dantrangRate * sotrang;
 
-        const row = document.createElement('div');
-        row.className = 'receipt-line';
-        row.innerHTML = `<span class="l-name">${item.name}</span><span class="l-val">${vnd(item.value)}</span>`;
-        linesEl.appendChild(row);
+      // Bìa sách
+      const bia = (theloai === 'artist_book' || theloai === 'catalogue') ? 5000000 : 3000000;
+
+      // Soát bông & Soát in
+      const soatbong = 6000 * sotrang;
+      const soatin = 6000 * sotrang;
+
+      // In ấn (giảm 10% mỗi 1000 bản, tối đa 50%)
+      let inanRate;
+      if (theloai === 'artist_book') {
+        inanRate = 180000;
       } else {
-        priceEl.textContent = vnd(item.value);
-        priceEl.classList.add('is-unchecked');
+        inanRate = sotrang >= 200 ? 50000 : 30000;
       }
+      const steps = Math.floor(soluong / 1000);
+      const discountPct = Math.min(steps * 10, 50);
+      const inan = inanRate * soluong * (1 - discountPct / 100);
+
+      // Tư vấn bản thảo: 10% tổng các dịch vụ khác được chọn, hoặc 20.000đ × số trang nếu chưa chọn gì
+      const baseIds = [
+        ['svc_giayphep', giayphep],
+        ['svc_bientap', bientap],
+        ['svc_dantrang', dantrang],
+        ['svc_bia', bia],
+        ['svc_soatbong', soatbong],
+        ['svc_soatin', soatin],
+        ['svc_inan', inan]
+      ];
+      const checkedServiceTotal = baseIds.reduce((sum, [id, val]) => {
+        const cb = document.getElementById(id);
+        return cb && cb.checked ? sum + val : sum;
+      }, 0);
+
+      const mentor = checkedServiceTotal > 0 ? checkedServiceTotal * 0.10 : 20000 * sotrang;
+
+      return {
+        theloai, sotrang, soluong, discountPct,
+        giayphep, bientap, dantrang, bia, soatbong, soatin, inan, mentor
+      };
+    }
+
+    let lastQuoteText = '';
+
+    function renderCalc() {
+      const c = computeAll();
+      const categoryLabel = CATEGORY_LABELS[c.theloai];
+
+      // Hint for catalogue license
+      const hintGp = document.getElementById('hint_giayphep');
+      if (hintGp) {
+        hintGp.textContent = c.theloai === 'catalogue'
+          ? 'Miễn phí hạng mục giấy phép với Catalogue / Publication'
+          : 'Thủ tục cấp phép xuất bản chính thức';
+      }
+
+      // Volume discount badge
+      const discountBadge = document.getElementById('discountBadge');
+      if (c.discountPct > 0) {
+        discountBadge.hidden = false;
+        discountBadge.textContent = `Giảm ${c.discountPct}% phí in ấn`;
+      } else {
+        discountBadge.hidden = true;
+      }
+
+      // Meta summary
+      document.getElementById('metaInfo').innerHTML = `
+        <div class="meta-row"><span>Thể loại</span><span class="m-val">${categoryLabel}</span></div>
+        <div class="meta-row"><span>Số trang</span><span class="m-val">${c.sotrang} trang</span></div>
+        <div class="meta-row"><span>Số lượng bản in</span><span class="m-val">${c.soluong.toLocaleString('vi-VN')} bản</span></div>
+      `;
+
+      const items = [
+        { id: 'svc_mentor', priceId: 'price_mentor', name: 'Tư vấn xuất bản', value: c.mentor },
+        { id: 'svc_giayphep', priceId: 'price_giayphep', name: 'Giấy phép xuất bản', value: c.giayphep },
+        { id: 'svc_bientap', priceId: 'price_bientap', name: 'Biên tập bản thảo', value: c.bientap },
+        { id: 'svc_dantrang', priceId: 'price_dantrang', name: 'Dàn trang', value: c.dantrang },
+        { id: 'svc_bia', priceId: 'price_bia', name: 'Bìa', value: c.bia },
+        { id: 'svc_soatbong', priceId: 'price_soatbong', name: 'Soát bông', value: c.soatbong },
+        { id: 'svc_soatin', priceId: 'price_soatin', name: 'Soát in', value: c.soatin },
+        { id: 'svc_inan', priceId: 'price_inan', name: 'In ấn', value: c.inan }
+      ];
+
+      const linesEl = document.getElementById('lines');
+      linesEl.innerHTML = '';
+      let total = 0;
+      const selectedLines = [];
+
+      items.forEach(item => {
+        const cb = document.getElementById(item.id);
+        const priceEl = document.getElementById(item.priceId);
+        if (cb.checked) {
+          priceEl.textContent = vnd(item.value);
+          priceEl.classList.remove('is-unchecked');
+          total += item.value;
+          selectedLines.push(item);
+
+          const row = document.createElement('div');
+          row.className = 'receipt-line';
+          row.innerHTML = `<span class="l-name">${item.name}</span><span class="l-val">${vnd(item.value)}</span>`;
+          linesEl.appendChild(row);
+        } else {
+          priceEl.textContent = vnd(item.value);
+          priceEl.classList.add('is-unchecked');
+        }
+      });
+
+      if (selectedLines.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'empty-note';
+        empty.textContent = 'Chưa chọn dịch vụ nào.';
+        linesEl.appendChild(empty);
+      }
+
+      document.getElementById('total').textContent = vnd(total);
+      const unitCostEl = document.getElementById('unitCost');
+      unitCostEl.textContent = total > 0 ? `≈ ${vnd(total / c.soluong)} / bản` : '';
+
+      // Build exact Gmail compose URL
+      let body = `Tôi muốn liên hệ đặt dịch vụ xuất bản với thông tin sau:\n`;
+      body += `- Thể loại: ${categoryLabel}\n`;
+      body += `- Số trang dự kiến: ${c.sotrang} trang\n`;
+      body += `- Số lượng bản in: ${c.soluong} bản\n\n`;
+      body += `Dịch vụ tùy chọn đã chọn:\n`;
+      if (selectedLines.length > 0) {
+        selectedLines.forEach(item => {
+          body += `- ${item.name}: ${vnd(item.value)}\n`;
+        });
+      } else {
+        body += `(chưa chọn dịch vụ tùy chọn nào)\n`;
+      }
+      body += `\nTỔNG CỘNG TẠM TÍNH: ${vnd(total)}\n\n`;
+      body += `[Vui lòng đính kèm file bản thảo (dưới 50MB) vào email này trước khi gửi]\n\n`;
+      body += `Yêu cầu liên hệ qua số điện thoại hoặc zalo: [điền số điện thoại của bạn vào đây]`;
+
+      lastQuoteText = body;
+
+      const subject = `Yêu cầu báo giá xuất bản — ${categoryLabel} — ${c.sotrang} trang — ${c.soluong} bản`;
+      const btn = document.getElementById('contactBtn');
+      btn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=kychuongdinghe@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    }
+
+    ['theloai', 'sotrang', 'soluong'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', renderCalc);
+      el.addEventListener('change', renderCalc);
     });
 
-    if (selectedLines.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'empty-note';
-      empty.textContent = 'Chưa chọn dịch vụ nào.';
-      linesEl.appendChild(empty);
-    }
+    const ALL_SVC_IDS = [
+      'svc_mentor', 'svc_giayphep', 'svc_bientap', 'svc_dantrang',
+      'svc_bia', 'svc_soatbong', 'svc_soatin', 'svc_inan'
+    ];
+    ALL_SVC_IDS.forEach(id => {
+      document.getElementById(id).addEventListener('change', renderCalc);
+    });
 
-    document.getElementById('total').textContent = vnd(total);
-    const unitCostEl = document.getElementById('unitCost');
-    unitCostEl.textContent = total > 0 ? `≈ ${vnd(total / c.soluong)} / bản` : '';
-
-    // Build exact Gmail compose URL
-    let body = `Tôi muốn liên hệ đặt dịch vụ xuất bản với thông tin sau:\n`;
-    body += `- Thể loại: ${categoryLabel}\n`;
-    body += `- Số trang dự kiến: ${c.sotrang} trang\n`;
-    body += `- Số lượng bản in: ${c.soluong} bản\n\n`;
-    body += `Dịch vụ tùy chọn đã chọn:\n`;
-    if (selectedLines.length > 0) {
-      selectedLines.forEach(item => {
-        body += `- ${item.name}: ${vnd(item.value)}\n`;
+    // Preset buttons
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        const standardSet = new Set(['svc_giayphep', 'svc_bientap', 'svc_dantrang', 'svc_bia', 'svc_inan']);
+        ALL_SVC_IDS.forEach(id => {
+          const cb = document.getElementById(id);
+          if (preset === 'full') cb.checked = true;
+          else if (preset === 'clear') cb.checked = false;
+          else cb.checked = standardSet.has(id);
+        });
+        renderCalc();
       });
-    } else {
-      body += `(chưa chọn dịch vụ tùy chọn nào)\n`;
-    }
-    body += `\nTỔNG CỘNG TẠM TÍNH: ${vnd(total)}\n\n`;
-    body += `[Vui lòng đính kèm file bản thảo (dưới 50MB) vào email này trước khi gửi]\n\n`;
-    body += `Yêu cầu liên hệ qua số điện thoại hoặc zalo: [điền số điện thoại của bạn vào đây]`;
+    });
 
-    lastQuoteText = body;
+    // Copy quote button (with iframe-safe fallback for Google Sites embed)
+    document.getElementById('copyQuoteBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastQuoteText);
+        showToast('Đã sao chép nội dung báo giá vào khay nhớ tạm.');
+        return;
+      } catch {
+        // Fallback for restricted iframe contexts (e.g. Google Sites)
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = lastQuoteText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast('Đã sao chép nội dung báo giá vào khay nhớ tạm.');
+            return;
+          }
+        } catch {}
+      }
+      showToast('Không thể sao chép tự động. Vui lòng nhấn Liên hệ qua Email.');
+    });
 
-    const subject = `Yêu cầu báo giá xuất bản — ${categoryLabel} — ${c.sotrang} trang — ${c.soluong} bản`;
-    const btn = document.getElementById('contactBtn');
-    btn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=kychuongdinghe@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    btn.target = '_blank';
-    btn.rel = 'noopener';
+    renderCalc();
   }
 
-  ['theloai', 'sotrang', 'soluong'].forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener('input', renderCalc);
-    el.addEventListener('change', renderCalc);
-  });
-
-  const ALL_SVC_IDS = [
-    'svc_mentor', 'svc_giayphep', 'svc_bientap', 'svc_dantrang',
-    'svc_bia', 'svc_soatbong', 'svc_soatin', 'svc_inan'
-  ];
-  ALL_SVC_IDS.forEach(id => {
-    document.getElementById(id).addEventListener('change', renderCalc);
-  });
-
-  // Preset buttons
-  document.querySelectorAll('.preset-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const preset = btn.dataset.preset;
-      const standardSet = new Set(['svc_giayphep', 'svc_bientap', 'svc_dantrang', 'svc_bia', 'svc_inan']);
-      ALL_SVC_IDS.forEach(id => {
-        const cb = document.getElementById(id);
-        if (preset === 'full') cb.checked = true;
-        else if (preset === 'clear') cb.checked = false;
-        else cb.checked = standardSet.has(id);
-      });
-      renderCalc();
-    });
-  });
-
-  // Copy quote button (with iframe-safe fallback for Google Sites embed)
-  document.getElementById('copyQuoteBtn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(lastQuoteText);
-      showToast('Đã sao chép nội dung báo giá vào khay nhớ tạm.');
-      return;
-    } catch {
-      // Fallback for restricted iframe contexts (e.g. Google Sites)
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = lastQuoteText;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (ok) {
-          showToast('Đã sao chép nội dung báo giá vào khay nhớ tạm.');
-          return;
-        }
-      } catch {}
-    }
-    showToast('Không thể sao chép tự động. Vui lòng nhấn Liên hệ qua Email.');
-  });
-
-  renderCalc();
+  initCalculator();
 
   /* -----------------------------
      8. Policy Modal (All 6 verbatim policy pages discovered from kychuongbooks)
@@ -690,14 +730,25 @@
   /* -----------------------------
      9. Quick Search Modal (Ctrl/Cmd + K)
   ----------------------------- */
+  // Jump to a section here, or open the home page when it is not on this page
+  function goTo(id, params = {}) {
+    if (document.getElementById(id)) {
+      if (params.book) setHeroBook(Number(params.book));
+      if (params.spread) showSpread(Number(params.spread));
+      location.hash = `#${id}`;
+    } else {
+      location.href = pageUrl('index.html', id, params);
+    }
+  }
+
   const SEARCH_INDEX = [
-    { title: 'The Blues of Now — Bìa cứng', sub: 'Nguyễn Minh Quang · Sách nghệ thuật song ngữ', kind: 'Ấn phẩm', action: () => { setHeroBook(0); location.hash = '#books'; } },
-    { title: 'The Blues of Now — Bìa mềm', sub: 'Nguyễn Minh Quang · Sách nghệ thuật song ngữ', kind: 'Ấn phẩm', action: () => { setHeroBook(1); location.hash = '#books'; } },
-    { title: "The other's dream", sub: 'Lê Nguyễn Minh Như · Ấn phẩm nghệ thuật', kind: 'Ấn phẩm', action: () => { setHeroBook(2); location.hash = '#books'; } },
-    { title: 'Đọc thử: Mục lục song ngữ', sub: 'Table of Contents — The Blues of Now', kind: 'Đọc thử', action: () => { showSpread(0); location.hash = '#preview'; } },
-    { title: 'Thông tin xuất bản (Colophon)', sub: 'NXB Mỹ Thuật & Công ty TNHH Kỳ Chương Di Nghệ', kind: 'Đọc thử', action: () => { showSpread(3); location.hash = '#preview'; } },
-    { title: 'Ước tính chi phí xuất bản', sub: 'Tính báo giá sách văn học, artist book, catalogue...', kind: 'Dịch vụ', action: () => { location.hash = '#services'; } },
-    { title: 'Về Kỳ Chương', sub: 'Tuyên ngôn và quy trình xuất bản', kind: 'Giới thiệu', action: () => { location.hash = '#about'; } },
+    { title: 'The Blues of Now — Bìa cứng', sub: 'Nguyễn Minh Quang · Sách nghệ thuật song ngữ', kind: 'Ấn phẩm', action: () => goTo('books', { book: '0' }) },
+    { title: 'The Blues of Now — Bìa mềm', sub: 'Nguyễn Minh Quang · Sách nghệ thuật song ngữ', kind: 'Ấn phẩm', action: () => goTo('books', { book: '1' }) },
+    { title: "The other's dream", sub: 'Lê Nguyễn Minh Như · Ấn phẩm nghệ thuật', kind: 'Ấn phẩm', action: () => goTo('books', { book: '2' }) },
+    { title: 'Đọc thử: Mục lục song ngữ', sub: 'Table of Contents — The Blues of Now', kind: 'Đọc thử', action: () => goTo('preview', { spread: '0' }) },
+    { title: 'Thông tin xuất bản (Colophon)', sub: 'NXB Mỹ Thuật & Công ty TNHH Kỳ Chương Di Nghệ', kind: 'Đọc thử', action: () => goTo('preview', { spread: '3' }) },
+    { title: 'Ước tính chi phí xuất bản', sub: 'Tính báo giá sách văn học, artist book, catalogue...', kind: 'Dịch vụ', action: () => { location.href = pageUrl('bao-gia.html'); } },
+    { title: 'Về Kỳ Chương', sub: 'Tuyên ngôn và quy trình xuất bản', kind: 'Giới thiệu', action: () => goTo('about') },
     { title: 'Phương thức thanh toán', sub: 'Chuyển khoản ngân hàng & xác nhận đơn hàng', kind: 'Chính sách', action: () => openPolicy('thanh-toan') },
     { title: 'Vận chuyển & Giao nhận', sub: 'Miễn phí vận chuyển cho đơn pre-order', kind: 'Chính sách', action: () => openPolicy('van-chuyen') },
     { title: 'Đổi trả & Hoàn tiền', sub: 'Hỗ trợ khi lỗi sản xuất hoặc giao nhầm', kind: 'Chính sách', action: () => openPolicy('doi-tra') },
@@ -777,6 +828,13 @@
       searchModal.hidden = true;
     }
   });
+
+  // Arriving from a search on the other page
+  if (urlParams.has('book')) setHeroBook(Number(urlParams.get('book')));
+  if (urlParams.has('spread')) {
+    const n = Number(urlParams.get('spread'));
+    if (Number.isInteger(n) && n >= 0 && n < totalSpreads) showSpread(n);
+  }
 
   /* -----------------------------
      10. Toast Helper
