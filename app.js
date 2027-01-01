@@ -51,6 +51,7 @@
       authorLNMN: 'Tác giả: Lê Nguyễn Minh Như',
       pubKC: 'Phát hành bởi Kỳ Chương Di Nghệ',
       buyBook: 'Đặt mua sách',
+      buyFahasa: 'Mua tại Fahasa ↗',
       readPreviewBtn: 'Đọc thử tại đây',
       readPreviewFB: 'Đọc thử tại đây ↗',
       previewHeading: 'Đọc thử: The Blues of Now',
@@ -126,6 +127,7 @@
       authorLNMN: 'Author: Lê Nguyễn Minh Như',
       pubKC: 'Distributed by Ky Chuong Di Nghe',
       buyBook: 'Order book',
+      buyFahasa: 'Buy at Fahasa ↗',
       readPreviewBtn: 'Read preview',
       readPreviewFB: 'Read preview ↗',
       previewHeading: 'Preview: The Blues of Now',
@@ -251,7 +253,8 @@
       alt: 'The Blues of Now - Hiện tại màu lam (Bìa mềm)',
       preview: '#preview',
       previewExternal: false,
-      buy: 'https://forms.gle/Nxq3iygZEsd7jD5t9'
+      buy: 'https://forms.gle/Nxq3iygZEsd7jD5t9',
+      fahasa: 'https://www.fahasa.com/hien-tai-mau-lam-the-blues-of-now.html'
     },
     {
       tag: 'Ấn phẩm chọn lọc',
@@ -271,6 +274,7 @@
   const heroAuthor = document.getElementById('heroBookAuthor');
   const heroPreview = document.getElementById('heroBookPreview');
   const heroBuy = document.getElementById('heroBookBuy');
+  const heroFahasa = document.getElementById('heroBookFahasa');
   const heroTabs = document.querySelectorAll('.showcase-tab');
 
   function setHeroBook(idx) {
@@ -292,6 +296,8 @@
         heroPreview.removeAttribute('rel');
       }
       heroBuy.href = book.buy;
+      heroFahasa.hidden = !book.fahasa;
+      if (book.fahasa) heroFahasa.href = book.fahasa;
       heroImg.classList.remove('is-swapping');
     }, 140);
 

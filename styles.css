@@ -334,6 +334,10 @@ button, input, select {
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn:active {
   transform: translateY(1px);
 }
