@@ -61,6 +61,10 @@
       spreadTab2: 'II. Phiên bản bìa',
       spreadTab3: 'III. Cấu trúc & Chủ đề',
       spreadTab4: 'IV. Thông tin xuất bản',
+      spreadTab5: 'V. Ảnh trang ruột',
+      insidePending: 'Ảnh trang ruột đang cập nhật',
+      pagePrev: '← Trang trước',
+      pageNext: 'Trang sau →',
       servicesHeading: 'Dịch vụ xuất bản & Ước tính chi phí',
       servicesSubtitle: 'Chọn thể loại, số trang dự kiến và các hạng mục bạn cần để xem báo giá cơ sở ngay lập tức.',
       presetStandard: 'Gói cơ bản',
@@ -137,6 +141,10 @@
       spreadTab2: 'II. Cover Editions',
       spreadTab3: 'III. Structure & Themes',
       spreadTab4: 'IV. Colophon',
+      spreadTab5: 'V. Inside Pages',
+      insidePending: 'Photos of the inside pages are coming soon',
+      pagePrev: '← Previous page',
+      pageNext: 'Next page →',
       servicesHeading: 'Publishing Services & Cost Estimator',
       servicesSubtitle: 'Choose a category, estimated page count, and services to see an instant base quote (in VND).',
       presetStandard: 'Standard set',
@@ -390,33 +398,146 @@
   /* -----------------------------
      6. Interactive Book Preview Spread
   ----------------------------- */
+  // Wide screens show a spread (two pages) and turn a leaf on the spine.
+  // Small screens show one page at a time. `page` counts single pages.
+  const book = document.getElementById('book');
   const spreadTabs = document.querySelectorAll('.spread-tab');
   const spreadPanels = document.querySelectorAll('[data-spread-panel]');
-  const spreadCounter = document.getElementById('spreadCounter');
+  const bookPages = Array.from(document.querySelectorAll('[data-spread-panel] .spread-page'));
   const totalSpreads = spreadPanels.length;
-  let currentSpread = 0;
+  const singlePage = window.matchMedia('(max-width: 820px)');
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let page = 0;
+  let finishTurn = null;
 
-  function showSpread(index) {
-    if (!totalSpreads) return;
-    currentSpread = (index + totalSpreads) % totalSpreads;
+  function renderBook() {
+    const spread = page >> 1;
     spreadTabs.forEach((t, i) => {
-      const active = i === currentSpread;
+      const active = i === spread;
       t.classList.toggle('is-active', active);
       t.setAttribute('aria-selected', String(active));
     });
-    spreadPanels.forEach((p, i) => {
-      const active = i === currentSpread;
-      p.hidden = !active;
-      p.classList.toggle('is-active', active);
-    });
-    spreadCounter.textContent = `0${currentSpread + 1} / 0${totalSpreads}`;
+    spreadPanels.forEach((p, i) => p.classList.toggle('is-active', i === spread));
+    bookPages.forEach((p, i) => p.classList.toggle('is-current', i === page));
+
+    const pos = singlePage.matches ? page : spread;
+    const count = singlePage.matches ? bookPages.length : totalSpreads;
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('spreadCounter').textContent = `${pad(pos + 1)} / ${pad(count)}`;
+    document.getElementById('spreadPrev').disabled = pos === 0;
+    document.getElementById('spreadNext').disabled = pos === count - 1;
+    book.style.setProperty('--turned', spread);
+    book.style.setProperty('--left', totalSpreads - 1 - spread);
+
+    // Keep the active tab visible in the scrolling strip on phones
+    const strip = spreadTabs[spread].parentElement;
+    strip.scrollTo({ left: spreadTabs[spread].offsetLeft - strip.offsetLeft - 18, behavior: 'smooth' });
   }
 
-  spreadTabs.forEach(tab => {
-    tab.addEventListener('click', () => showSpread(Number(tab.dataset.spread)));
-  });
-  document.getElementById('spreadPrev')?.addEventListener('click', () => showSpread(currentSpread - 1));
-  document.getElementById('spreadNext')?.addEventListener('click', () => showSpread(currentSpread + 1));
+  // A copy of one page that keeps the colours of the spread it belongs to
+  function copyPage(el, className) {
+    const box = document.createElement('div');
+    const colour = [...el.parentElement.classList].filter(c => c.startsWith('book-spread--'));
+    box.className = [className, ...colour].join(' ');
+    box.append(el.cloneNode(true));
+    return box;
+  }
+
+  function turnTo(target, animate = true) {
+    if (!book) return;
+    if (finishTurn) finishTurn();
+    const single = singlePage.matches;
+    target = Math.max(0, Math.min(bookPages.length - 1, target));
+    if (!single) target -= target % 2;
+    const from = single ? page : page - (page % 2);
+    page = target;
+    renderBook();
+    if (target === from || !animate || lessMotion.matches || !book.animate) return;
+
+    const forward = target > from;
+    const leaf = document.createElement('div');
+    const still = document.createElement('div'); // the old page that stays down
+    let turn;
+    if (single) {
+      leaf.className = 'book-leaf book-leaf--single';
+      leaf.append(copyPage(bookPages[forward ? from : target], 'book-face'));
+      if (!forward) still.append(copyPage(bookPages[from], 'book-face'));
+      still.className = 'book-still book-still--single';
+      turn = [{ transform: 'rotateY(0deg)', opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: 'rotateY(-105deg)', opacity: 0 }];
+      if (!forward) turn = [{ transform: 'rotateY(-105deg)', opacity: 0 }, { opacity: 1, offset: 0.4 }, { transform: 'rotateY(0deg)', opacity: 1 }];
+    } else {
+      leaf.className = `book-leaf book-leaf--${forward ? 'right' : 'left'}`;
+      leaf.append(
+        copyPage(bookPages[forward ? from + 1 : from], 'book-face'),
+        copyPage(bookPages[forward ? target : target + 1], 'book-face book-face--back')
+      );
+      still.className = `book-still book-still--${forward ? 'left' : 'right'}`;
+      still.append(copyPage(bookPages[forward ? from : from + 1], 'book-face'));
+      turn = [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${forward ? -180 : 180}deg)` }];
+    }
+    [still, leaf].forEach(el => { el.setAttribute('aria-hidden', 'true'); el.inert = true; });
+    book.append(still, leaf);
+
+    const motion = leaf.animate(turn, { duration: single ? 480 : 820, easing: 'cubic-bezier(0.45, 0.05, 0.3, 1)', fill: 'forwards' });
+    finishTurn = () => {
+      finishTurn = null;
+      motion.cancel();
+      leaf.remove();
+      still.remove();
+    };
+    motion.onfinish = () => finishTurn && finishTurn();
+  }
+
+  function turnBy(step) {
+    turnTo(singlePage.matches ? page + step : page - (page % 2) + step * 2);
+  }
+
+  function showSpread(index, animate = true) {
+    turnTo(index * 2, animate);
+  }
+
+  if (book) {
+    spreadTabs.forEach(tab => {
+      tab.addEventListener('click', () => showSpread(Number(tab.dataset.spread)));
+    });
+    document.getElementById('spreadPrev').addEventListener('click', () => turnBy(-1));
+    document.getElementById('spreadNext').addEventListener('click', () => turnBy(1));
+
+    // Arrow keys, while the book is on screen and nothing else needs them
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.target.closest('input, select, textarea, .modal-backdrop')) return;
+      if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+      const box = book.getBoundingClientRect();
+      if (box.top > window.innerHeight - 160 || box.bottom < 160) return;
+      e.preventDefault();
+      turnBy(e.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    // Swipe
+    let start = null;
+    book.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    book.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) turnBy(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Clicking a page turns it, unless the reader is selecting text
+    book.addEventListener('click', e => {
+      if (singlePage.matches || String(window.getSelection())) return;
+      const box = book.getBoundingClientRect();
+      turnBy(e.clientX > box.left + box.width / 2 ? 1 : -1);
+    });
+
+    singlePage.addEventListener('change', () => turnTo(page, false));
+    renderBook();
+  }
 
   /* -----------------------------
      7. Publishing Cost Calculator — bao-gia.html (EXACT formula from kychuongdinghe.github.io/bao-gia-ky-chuong/)
@@ -858,7 +979,7 @@
   if (urlParams.has('book')) setHeroBook(Number(urlParams.get('book')));
   if (urlParams.has('spread')) {
     const n = Number(urlParams.get('spread'));
-    if (Number.isInteger(n) && n >= 0 && n < totalSpreads) showSpread(n);
+    if (Number.isInteger(n) && n >= 0 && n < totalSpreads) showSpread(n, false);
   }
 
   /* -----------------------------

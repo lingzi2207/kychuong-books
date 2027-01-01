@@ -993,7 +993,6 @@ button, input, select {
   flex-wrap: wrap;
   gap: 0;
   border: 1px solid var(--rule);
-  border-bottom: none;
   background: var(--paper-card);
 }
 
@@ -1025,54 +1024,172 @@ button, input, select {
   color: #F4F8FC;
 }
 
-.spread-viewport {
-  border: 1px solid var(--rule);
-  box-shadow: 0 24px 48px rgba(22, 34, 52, 0.12);
+/* The book. All spreads share one grid cell, so every page is the same size. */
+.preview-section {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.book {
+  --turned: 0;
+  --left: 4;
+  position: relative;
+  display: grid;
+  margin: 34px 14px 0;
+  perspective: 3800px;
+  cursor: pointer;
+  touch-action: pan-y;
+  filter: drop-shadow(0 26px 30px rgba(22, 34, 52, 0.2));
+}
+
+.book:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 18px;
+}
+
+/* Edges of the pages already read (left) and still to come (right) */
+.book::before,
+.book::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  background: repeating-linear-gradient(90deg, #FBF9F4 0 1.5px, #C9BFAC 1.5px 2.5px);
+  transition: width 0.6s ease;
+}
+.book::before {
+  right: 100%;
+  width: calc(2.5px + var(--turned) * 2.5px);
+}
+.book::after {
+  left: 100%;
+  width: calc(2.5px + var(--left) * 2.5px);
 }
 
 .book-spread {
+  grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: 1fr 14px 1fr;
-  min-height: 460px;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+  visibility: hidden;
 }
 
-.book-spread[hidden] {
-  display: none;
+.book-spread.is-active {
+  visibility: visible;
+}
+
+.spread-page {
+  position: relative;
+  min-width: 0;
+  padding: 40px 48px;
+}
+
+/* Paper falling into the spine */
+.spread-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spread-page--left::after {
+  background: linear-gradient(270deg, rgba(20, 18, 14, 0.24), rgba(20, 18, 14, 0.06) 5%, transparent 14%);
+}
+.spread-page--right::after {
+  background: linear-gradient(90deg, rgba(20, 18, 14, 0.2), rgba(20, 18, 14, 0.05) 5%, transparent 14%);
 }
 
 .book-spread--cobalt {
-  background: linear-gradient(135deg, #16487D 0%, #103A68 100%);
   color: #EDF3F9;
+}
+.book-spread--cobalt .spread-page {
+  background: #16487D;
 }
 
 .book-spread--paper,
 .book-spread--colophon {
-  background: var(--paper-card);
   color: var(--ink);
 }
-
-.spread-gutter {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.22) 0%,
-    rgba(0, 0, 0, 0.04) 45%,
-    rgba(255, 255, 255, 0.06) 55%,
-    rgba(0, 0, 0, 0.18) 100%
-  );
+.book-spread--paper .spread-page,
+.book-spread--colophon .spread-page {
+  background: var(--paper-card);
 }
 
-.spread-gutter--paper {
-  background: linear-gradient(
-    90deg,
-    rgba(30, 26, 20, 0.08) 0%,
-    rgba(30, 26, 20, 0.01) 48%,
-    rgba(255, 255, 255, 0.7) 52%,
-    rgba(30, 26, 20, 0.07) 100%
-  );
+.book-spread--colophon .colophon-right {
+  background: #F4F0E7;
 }
 
-.spread-page {
-  padding: 40px 44px;
+/* The turning leaf, and the old page lying still beneath it */
+.book-leaf,
+.book-still {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+}
+.book-leaf {
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+.book-still {
+  z-index: 1;
+}
+.book-leaf--right,
+.book-still--right {
+  left: 50%;
+}
+.book-leaf--left,
+.book-still--left {
+  left: 0;
+}
+.book-leaf--right {
+  transform-origin: left center;
+}
+.book-leaf--left {
+  transform-origin: right center;
+}
+.book-leaf--single,
+.book-still--single {
+  left: 0;
+  width: 100%;
+}
+.book-leaf--single {
+  transform-origin: left center;
+}
+.book-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.book-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Inside pages: waiting frames until photos are available */
+.inside-page {
+  display: grid;
+}
+.inside-frame {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #B5A98F;
+  padding: 24px;
+  text-align: center;
+}
+.inside-frame p {
+  margin: 0;
+  max-width: 15em;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.inside-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .spread-page-head {
@@ -1248,10 +1365,6 @@ button, input, select {
   font-weight: 500;
 }
 
-.colophon-right {
-  background: #F4F0E7;
-}
-
 .colophon-org {
   font-family: var(--font-serif);
   font-size: 19px;
@@ -1278,7 +1391,7 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 18px;
+  margin-top: 30px;
 }
 
 .spread-arrow {
@@ -1291,7 +1404,12 @@ button, input, select {
   transition: all 0.16s ease;
 }
 
-.spread-arrow:hover {
+.spread-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.spread-arrow:not(:disabled):hover {
   border-color: var(--cobalt);
   color: var(--cobalt);
 }
@@ -2064,15 +2182,59 @@ button, input, select {
   .showcase-cover-wrap {
     order: 0;
   }
-  .book-spread {
-    grid-template-columns: 1fr;
+  /* One page at a time */
+  .book {
+    margin: 24px 12px 0 4px;
+    cursor: auto;
   }
-  .spread-gutter {
-    height: 10px;
-    background: rgba(0, 0, 0, 0.08);
+  .book-spread {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .book-spread .spread-page {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .book-face .spread-page {
+    visibility: visible;
+  }
+  .book-spread .spread-page.is-current {
+    visibility: visible;
   }
   .spread-page {
-    padding: 28px 24px;
+    padding: 24px 20px;
+  }
+  .spread-page-head {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .spread-page-head h3 {
+    font-size: 25px;
+  }
+  .toc-list {
+    line-height: 1.45;
+  }
+  .toc-chapter {
+    margin-top: 11px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .toc-sub {
+    font-size: 14px;
+    padding-left: 10px;
+  }
+  .spread-page--left::after {
+    background: linear-gradient(90deg, rgba(20, 18, 14, 0.2), rgba(20, 18, 14, 0.05) 5%, transparent 14%);
+  }
+  .spread-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .spread-tab {
+    flex: none;
+    min-width: 0;
+    white-space: nowrap;
   }
   .colophon-list > div {
     grid-template-columns: 1fr;
